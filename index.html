@@ -1,0 +1,877 @@
+<!-- yes it is an ai generated code -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hire Me — The Perfect Corporate Employee</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b0c0b;
+      --surface: #121512;
+      --surface2: #191d19;
+      --green: #b7ff65;
+      --white: #f0f0e9;
+      --muted: #858b82;
+      --red: #ff625d;
+      --border: #292e29;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--green);
+      color: #000;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .mono {
+      font-family: 'DM Mono', monospace;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: -1px;
+      position: relative;
+    }
+
+    .logo[data-tooltip]::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      background: var(--surface2);
+      color: var(--green);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-4px);
+      transition: opacity .2s, transform .2s;
+      z-index: 10;
+    }
+
+    .logo[data-tooltip]:hover::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .logo span {
+      color: var(--green);
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-right a:hover {
+      color: var(--green);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 110px 0 100px;
+      position: relative;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 28px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(55px, 9vw, 112px);
+      line-height: .94;
+      letter-spacing: -7px;
+      max-width: 1000px;
+      font-weight: 700;
+    }
+
+    .hero h1 .highlight {
+      color: var(--green);
+    }
+
+    .hero-description {
+      color: var(--muted);
+      max-width: 510px;
+      font-size: 17px;
+      line-height: 1.8;
+      margin-top: 35px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 35px;
+    }
+
+    .btn {
+      display: inline-flex;
+      padding: 16px 25px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: .25s;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #10140b;
+    }
+
+    .btn-primary:hover {
+      background: white;
+      transform: translateY(-3px);
+    }
+
+    .btn-secondary {
+      border-color: var(--border);
+      color: var(--white);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* STATS */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border);
+      margin-bottom: 110px;
+    }
+
+    .stat {
+      padding: 25px;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat:last-child {
+      border: none;
+    }
+
+    .stat h3 {
+      color: var(--green);
+      font-size: 32px;
+      letter-spacing: -2px;
+    }
+
+    .stat p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 8px;
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* SECTION HEADINGS */
+
+    .section {
+      padding-bottom: 110px;
+    }
+
+    .section-label {
+      color: var(--green);
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading {
+      font-size: clamp(34px, 5vw, 57px);
+      letter-spacing: -3px;
+      line-height: 1.05;
+      margin-bottom: 15px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    /* BENEFIT CARDS */
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 27px;
+      min-height: 205px;
+      transition: .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      border-color: var(--green);
+      transform: translateY(-5px);
+      background: var(--surface2);
+    }
+
+    .card-number {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--green);
+      margin-bottom: 28px;
+    }
+
+    .card h3 {
+      font-size: 19px;
+      margin-bottom: 11px;
+      letter-spacing: -.5px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .card-icon {
+      position: absolute;
+      right: 23px;
+      top: 20px;
+      font-size: 21px;
+      opacity: .8;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      color: var(--green);
+      border: 1px solid var(--green);
+      padding: 3px 8px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    /* WARNING SECTION */
+
+    .warning {
+      border: 1px solid #63312e;
+      background: linear-gradient(135deg, #211312, #130e0e);
+      padding: 55px;
+      margin-bottom: 110px;
+      position: relative;
+    }
+
+    .warning-label {
+      color: var(--red);
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+    }
+
+    .warning h2 {
+      font-size: clamp(36px, 6vw, 68px);
+      letter-spacing: -4px;
+      line-height: 1;
+      margin-bottom: 25px;
+    }
+
+    .warning h2 span {
+      color: var(--red);
+    }
+
+    .warning p {
+      color: #aaa09c;
+      max-width: 600px;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .warning-bottom {
+      border-top: 1px solid #49302e;
+      margin-top: 35px;
+      padding-top: 20px;
+      color: var(--red);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+    }
+
+    /* HIRE SECTION */
+
+    .hire {
+      text-align: center;
+      padding: 80px 20px;
+      border: 1px solid var(--border);
+      background: radial-gradient(ellipse at center, #202b19, #0b0c0b 70%);
+      margin-bottom: 110px;
+    }
+
+    .hire .eyebrow {
+      margin-bottom: 25px;
+    }
+
+    .hire h2 {
+      font-size: clamp(55px, 10vw, 105px);
+      line-height: .9;
+      letter-spacing: -6px;
+    }
+
+    .hire h2 span {
+      color: var(--green);
+    }
+
+    .hire p {
+      color: var(--muted);
+      margin: 28px auto;
+      max-width: 500px;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .offer {
+      display: inline-block;
+      color: var(--red);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      margin-top: 22px;
+    }
+
+    /* RESUME */
+
+    .resume {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      padding: 35px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 100px;
+    }
+
+    .resume h3 {
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+
+    .resume p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 12px;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    footer span {
+      color: var(--green);
+    }
+
+    /* TICKER */
+
+    .ticker {
+      background: var(--green);
+      color: #0b0c0b;
+      overflow: hidden;
+      padding: 14px 0;
+      white-space: nowrap;
+      margin-bottom: 100px;
+      transform: rotate(-1deg) scale(1.02);
+    }
+
+    .ticker-track {
+      display: inline-block;
+      animation: scroll 25s linear infinite;
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .ticker-track span {
+      padding: 0 30px;
+    }
+
+    @keyframes scroll {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 800px) {
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat:nth-child(2) {
+        border-right: none;
+      }
+
+      .stat:nth-child(-n+2) {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hero h1 {
+        letter-spacing: -4px;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .nav-right a {
+        display: none;
+      }
+
+      .hero {
+        padding: 80px 0;
+      }
+
+      .hero h1 {
+        font-size: 59px;
+        letter-spacing: -4px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .warning {
+        padding: 30px 22px;
+      }
+
+      .stats {
+        margin-bottom: 80px;
+      }
+
+      .stat {
+        padding: 18px;
+      }
+
+      .stat h3 {
+        font-size: 26px;
+      }
+
+      .resume {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hire h2 {
+        font-size: 65px;
+        letter-spacing: -4px;
+      }
+
+      .section {
+        padding-bottom: 80px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- NAVIGATION -->
+    <nav>
+      <a href="#" class="logo" data-tooltip="funny surname, right?">Parshant Khichi<span>.</span></a>
+
+      <div class="nav-right mono">
+        <a href="#benefits">BENEFITS</a>
+        <a href="#hire">CONTACT</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+      <h1>
+        WHY SHOULD<br>
+        YOU <span class="highlight">HIRE ME?</span>
+      </h1>
+
+      <p class="hero-description">
+        Looking for the perfect corporate employee?
+        Someone who puts the company before everything
+        else? Congratulations. You've found your
+        next biggest asset.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#hire" class="btn btn-primary">
+          HIRE ME NOW ↗
+        </a>
+
+        <a href="#benefits" class="btn btn-secondary">
+          EXPLORE MY BENEFITS ↓
+        </a>
+      </div>
+    </header>
+
+    <!-- FAKE PERFORMANCE STATS -->
+    <div class="stats">
+      <div class="stat">
+        <h3>24/7</h3>
+        <p>AVAILABILITY</p>
+      </div>
+
+      <div class="stat">
+        <h3>3x</h3>
+        <p>WORKLOAD CAPACITY</p>
+      </div>
+
+      <div class="stat">
+        <h3>1.6%</h3>
+        <p>INCREMENT EXPECTATION</p>
+      </div>
+
+      <div class="stat">
+        <h3>99.99%</h3>
+        <p>UPTIME (EXCEPT AFTER APPRAISALS)</p>
+      </div>
+    </div>
+
+    <!-- BENEFITS -->
+    <section class="section" id="benefits">
+
+      <h2 class="section-heading">
+        WHAT I BRING<br>TO THE TABLE.
+      </h2>
+
+      <p class="section-subtitle">
+        About work-life balance? Which Life?
+      </p>
+
+      <div class="cards">
+
+        <article class="card">
+          <span class="card-icon">⏱</span>
+            <h3>Unlimited Overtime</h3>
+          <p>Can work extra hours without expecting extra pay. Your deadlines are my personal problems.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">💤</span>
+            <h3>No Human Breaks</h3>
+          <p>Can work continuously without sleep or rest. Human maintenance is optional.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">📞</span>
+            <h3>24/7 Availability</h3>
+          <p>Always available for managers' calls, even during dreams.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">🙋</span>
+            <h3>Professional YES-man</h3>
+          <p>Never says no. Just assigns the problem to tomorrow's mental breakdown.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">🤐</span>
+            <h3>Zero Complaints</h3>
+          <p>Problems are silently converted into personality traits.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">🏆</span>
+            <h3>No Need for Credits</h3>
+          <p>Happy to watch someone else present my work as their achievement.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">🏠</span>
+            <h3>Company Is Family</h3>
+          <p>Especially when the company needs something at 2 AM.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">❤️</span>
+            <h3>Priorities Sorted</h3>
+          <p>Project deadlines always come before family, health, happiness and basic human needs.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">🔒</span>
+            <h3>Employee Retention</h3>
+          <p>Not financially independent yet, so I'll never think about leaving the company.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">💻</span>
+            <h3>Technology Agnostic</h3>
+          <p>Can work on any technology, provided the salary is negotiable (downwards).</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">📈</span>
+            <h3>Increment Expectations</h3>
+          <p>Perfectly comfortable with a 2% annual increment. Inflation is just a suggestion, right?</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">🌱</span>
+            <h3>No Unrealistic Ambitions</h3>
+          <p>No big dreams, no expectations, no hopes. Just trying to survive another appraisal cycle.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">💰</span>
+            <h3>Cost Optimization Expert</h3>
+          <p>Can perform the work of 3 employees for just 0.58x the salary.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">☕</span>
+            <h3>Zero Beverage Expenses</h3>
+          <p>Don't drink coffee or tea. Just pure corporate suffering. No additional expenses.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">🎉</span>
+            <h3>Festival Friendly</h3>
+          <p>No leave requests for birthdays, festivals or celebrations. Can celebrate life after deployment.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">🤖</span>
+            <h3>AI-Proof Employee</h3>
+          <p>AI is expensive, I'm cheap, and I understand requirements better than a chatbot.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon card-tag">RARE QUALITY</span>
+            <h3>HR Appreciation</h3>
+          <p>Truly respects HRs and their tireless dedication to organizing rangolis, dance competitions, birthday celebrations, motivational sessions and good morning messages.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CORPORATE SLAVE SECTION -->
+    <section class="warning">
+
+      <h2>
+        THE PERFECT<br>
+        <span>CORPORATE SLAVE™</span>
+      </h2>
+
+      <p>
+        Why hire three employees when you can exploit
+        one with a laptop?
+
+        <br><br>
+
+        Fully compatible with unrealistic deadlines,
+        unreasonable expectations, last-minute meetings
+        and absolutely no work-life balance.
+      </p>
+
+      <div class="warning-bottom">
+        HUMAN RIGHTS? NEVER HEARD OF THEM.
+      </div>
+
+    </section>
+
+    <!-- HIRE ME -->
+    <section class="hire" id="hire">
+
+      <div class="eyebrow mono">
+        FINAL OFFER
+      </div>
+
+      <h2>
+        HIRE<br>
+        <span>ME.</span>
+      </h2>
+
+      <p>
+        Your search for an underpaid, overworked,
+        endlessly available employee ends here.
+        Don't let this opportunity slip away.
+      </p>
+
+      <div class="hero-actions" style="justify-content: center;">
+        <a href="tel:+919877065169" class="btn btn-primary">
+          📞 CALL NOW · +91 98770 65169 ↗
+        </a>
+        <a href="mailto:parshantkhichi@gmail.com" class="btn btn-secondary mono">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          parshantkhichi@gmail.com ↗
+        </a>
+      </div>
+
+      <div class="offer">
+        NON-LIMITED-TIME OFFER.
+        VALID UNTIL BURNOUT, RESIGNATION OR PRODUCTION OUTAGE.
+        WHICHEVER COMES FIRST.
+      </div>
+
+    </section>
+
+    <!-- RESUME -->
+    <section class="section">
+
+      <div class="section-label mono">
+        STILL NOT CONVINCED?
+      </div>
+
+      <h2 class="section-heading">
+        LOOKING FOR<br>ACTUAL SKILLS?
+      </h2>
+
+      <p class="section-subtitle">
+        Still looking for technical skills, actual
+        experience and professional qualifications?
+
+        Well, I've got those too.
+      </p>
+
+      <div class="resume">
+
+        <div>
+          <h3>My AI-Generated Resume.pdf</h3>
+          <p>
+            Contains actual skills, professional experience
+            and significantly fewer corporate jokes.
+          </p>
+        </div>
+
+        <!-- Replace the link with your actual PDF path -->
+        <a href="Parshant_Khichi_Resume.pdf" target="_blank" class="btn btn-primary">
+          VIEW MY RESUME ↗
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mono">
+      <div>© 2026 PARSHANT KHICHI</div>
+      <div>MADE WITH <span>♥</span> AND CORPORATE TRAUMA.</div>
+      <!-- <div>NO EMPLOYEES WERE PAID EXTRA.</div> -->
+    </footer>
+
+  </div>
+
+  <script>
+    // Reveal cards when they enter the viewport
+    const cards = document.querySelectorAll('.card');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    cards.forEach((card, index) => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      card.style.transition =
+        `opacity .5s ease ${index % 3 * 0.1}s,
+     transform .5s ease ${index % 3 * 0.1}s`;
+      observer.observe(card);
+    });
+  </script>
+
+</body>
+
+</html>
