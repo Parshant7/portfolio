@@ -554,6 +554,103 @@
         padding-bottom: 80px;
       }
     }
+    /* SAVE THE DEVELOPER GAME */
+
+    .game-section {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 48px;
+      margin-bottom: 110px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .game-timer {
+      font-size: clamp(48px, 6vw, 72px);
+      font-weight: 700;
+      letter-spacing: -3px;
+      color: var(--green);
+      line-height: 1;
+      margin: 12px 0 18px;
+      transition: color .3s;
+    }
+
+    .game-timer.critical {
+      color: var(--red);
+    }
+
+    .game-prompt {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .game-sub {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 26px;
+    }
+
+    .game-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 28px 20px;
+      min-height: 320px;
+      position: relative;
+    }
+
+    .game-speech {
+      font-size: 12px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      padding: 8px 14px;
+      margin-bottom: 18px;
+      text-align: center;
+      min-height: 34px;
+    }
+
+    .game-speech.saved {
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    .game-speech.critical {
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    @keyframes dev-shiver {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-2px); }
+      75% { transform: translateX(2px); }
+    }
+
+    .dev-shiver {
+      animation: dev-shiver 0.35s infinite;
+    }
+
+    @media (max-width: 780px) {
+      .game-section {
+        padding: 28px 20px;
+      }
+
+      .game-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
@@ -839,6 +936,139 @@
 
     </section>
 
+    <!-- SAVE THE DEVELOPER GAME -->
+    <section class="game-section" id="save-dev">
+      <div class="game-grid">
+
+        <div>
+
+          <div class="game-timer mono" id="game-timer">60s</div>
+
+          <div class="game-prompt" id="game-prompt">
+            Save him by hiring him.
+          </div>
+
+          <p class="game-sub" id="game-sub">
+            This developer is down to his last ₹12, wearing yesterday's hoodie,
+            with empty pockets and 0% caffeine. Hire him before the timer hits zero.
+          </p>
+
+          <div class="hero-actions" style="margin-top: 0;">
+            <button type="button" class="btn btn-primary" id="game-hire-btn">
+              💼 HIRE ME NOW ↗
+            </button>
+            <a href="tel:+919877065169" class="btn btn-secondary mono" id="game-call-link" style="display: none;">
+              📞 +91 98770 65169
+            </a>
+            <a href="mailto:parshantkhichi@gmail.com" class="btn btn-secondary mono" id="game-mail-link" style="display: none;">
+              ✉️ EMAIL OFFER
+            </a>
+          </div>
+        </div>
+
+        <div class="game-stage">
+          <div class="game-speech mono" id="game-speech">
+            "pls... just one interview..."
+          </div>
+
+          <!-- Inline SVG Developer -->
+          <svg id="dev-svg" width="210" height="220" viewBox="0 0 210 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Starving developer illustration">
+            <!-- Subtle ground shadow -->
+            <ellipse cx="105" cy="204" rx="54" ry="8" fill="#121512"/>
+
+            <!-- Ears -->
+            <circle cx="71" cy="70" r="7" fill="#191d19" stroke="#f0f0e9" stroke-width="2"/>
+            <circle cx="139" cy="70" r="7" fill="#191d19" stroke="#f0f0e9" stroke-width="2"/>
+
+            <!-- Neck -->
+            <rect x="95" y="94" width="20" height="16" rx="4" fill="#191d19" stroke="#f0f0e9" stroke-width="2"/>
+
+            <!-- Messy Hair (Hungry state) -->
+            <g id="dev-hair-messy">
+              <path d="M68 64 C62 34, 82 18, 105 24 C126 14, 146 32, 142 64 C149 52, 150 68, 138 72 L72 72 C60 68, 61 52, 68 64 Z" fill="#191d19" stroke="#858b82" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M80 26 L70 12 M103 22 L106 8 M124 26 L138 14 M72 44 L58 38 M138 42 L152 36" stroke="#858b82" stroke-width="2" stroke-linecap="round"/>
+            </g>
+
+            <!-- Neat Hair (Saved state) -->
+            <g id="dev-hair-neat" style="display: none;">
+              <path d="M70 62 C70 28, 140 28, 140 62 C132 46, 118 42, 105 44 C92 42, 78 46, 70 62 Z" fill="#191d19" stroke="#b7ff65" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M88 34 Q105 28 126 36" stroke="#b7ff65" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Head -->
+            <rect x="73" y="38" width="64" height="62" rx="28" fill="#121512" stroke="#f0f0e9" stroke-width="2"/>
+
+            <!-- Hungry / Sad Face -->
+            <g id="dev-face-hungry">
+              <!-- Tired eye bags -->
+              <path d="M82 69 Q89 73 96 69" stroke="#858b82" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              <path d="M114 69 Q121 73 128 69" stroke="#858b82" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              <!-- Eyes -->
+              <circle cx="89" cy="64" r="3" fill="#f0f0e9"/>
+              <circle cx="121" cy="64" r="3" fill="#f0f0e9"/>
+              <!-- Worried brows -->
+              <path d="M81 55 L96 58 M129 55 L114 58" stroke="#858b82" stroke-width="2" stroke-linecap="round"/>
+              <!-- Wobbly sad mouth -->
+              <path d="M93 84 Q99 79 105 83 Q111 87 117 82" stroke="#ff625d" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <!-- Stubble -->
+              <circle cx="92" cy="91" r="1" fill="#858b82"/>
+              <circle cx="105" cy="93" r="1" fill="#858b82"/>
+              <circle cx="118" cy="91" r="1" fill="#858b82"/>
+            </g>
+
+            <!-- Fainted Face (Game Over state) -->
+            <g id="dev-face-dead" style="display: none;">
+              <path d="M84 59 L94 69 M94 59 L84 69" stroke="#ff625d" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M116 59 L126 69 M126 59 L116 69" stroke="#ff625d" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="105" cy="83" rx="6" ry="4" stroke="#ff625d" stroke-width="2" fill="none"/>
+            </g>
+
+            <!-- Happy Face (Saved state) -->
+            <g id="dev-face-happy" style="display: none;">
+              <!-- Glasses -->
+              <rect x="79" y="57" width="20" height="14" rx="4" stroke="#b7ff65" stroke-width="2" fill="none"/>
+              <rect x="111" y="57" width="20" height="14" rx="4" stroke="#b7ff65" stroke-width="2" fill="none"/>
+              <line x1="99" y1="63" x2="111" y2="63" stroke="#b7ff65" stroke-width="2"/>
+              <!-- Happy eyes -->
+              <path d="M85 64 Q89 60 93 64" stroke="#b7ff65" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <path d="M117 64 Q121 60 125 64" stroke="#b7ff65" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <!-- Big smile -->
+              <path d="M93 80 Q105 90 117 80" stroke="#b7ff65" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Bad Clothes + Empty Pockets (Hungry state) -->
+            <g id="dev-body-hungry">
+              <!-- Slouched Hoodie -->
+              <path d="M62 194 L68 116 C69 108, 78 106, 95 106 L115 106 C132 106, 141 108, 142 116 L148 194 Z" fill="#121512" stroke="#858b82" stroke-width="2" stroke-linejoin="round"/>
+              <!-- Hoodie strings (uneven) -->
+              <path d="M97 108 L95 134 M113 108 L116 126" stroke="#858b82" stroke-width="1.5" stroke-linecap="round"/>
+              <!-- Patch on hoodie -->
+              <rect x="78" y="132" width="16" height="14" rx="2" fill="#191d19" stroke="#858b82" stroke-width="1.5" stroke-dasharray="2 2"/>
+              <!-- Pulled-out empty pockets -->
+              <path d="M64 160 C44 162, 42 180, 62 178" fill="#191d19" stroke="#858b82" stroke-width="1.8"/>
+              <path d="M146 160 C166 162, 168 180, 148 178" fill="#191d19" stroke="#858b82" stroke-width="1.8"/>
+              <!-- Stomach growl waves -->
+              <path d="M92 162 Q98 156 105 162 Q112 168 118 162" stroke="#ff625d" stroke-width="1.8" stroke-dasharray="3 3" fill="none"/>
+            </g>
+
+            <!-- Sharp Suit + Coffee (Saved state) -->
+            <g id="dev-body-saved" style="display: none;">
+              <!-- Blazer -->
+              <path d="M62 194 L68 116 C69 108, 78 106, 95 106 L115 106 C132 106, 141 108, 142 116 L148 194 Z" fill="#191d19" stroke="#b7ff65" stroke-width="2" stroke-linejoin="round"/>
+              <!-- Shirt V & Tie -->
+              <polygon points="94,106 116,106 105,152" fill="#121512" stroke="#f0f0e9" stroke-width="1.5"/>
+              <polygon points="105,112 100,144 105,154 110,144" fill="#b7ff65"/>
+              <!-- Coffee Cup -->
+              <rect x="148" y="142" width="22" height="24" rx="3" fill="#121512" stroke="#b7ff65" stroke-width="2"/>
+              <path d="M170 148 C178 148, 178 160, 170 160" stroke="#b7ff65" stroke-width="2" fill="none"/>
+              <path d="M154 135 Q157 128 154 123 M163 135 Q166 128 163 123" stroke="#b7ff65" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+
+      </div>
+    </section>
+
     <!-- FOOTER -->
     <footer class="mono">
       <div>© 2026 PARSHANT KHICHI</div>
@@ -870,6 +1100,117 @@
      transform .5s ease ${index % 3 * 0.1}s`;
       observer.observe(card);
     });
+
+    // Save the Developer Mini-Game
+    (() => {
+      const section = document.getElementById('save-dev');
+      const timerEl = document.getElementById('game-timer');
+      const speechEl = document.getElementById('game-speech');
+      const promptEl = document.getElementById('game-prompt');
+      const subEl = document.getElementById('game-sub');
+      const hireBtn = document.getElementById('game-hire-btn');
+      const callLink = document.getElementById('game-call-link');
+      const mailLink = document.getElementById('game-mail-link');
+      const devSvg = document.getElementById('dev-svg');
+
+      const hairMessy = document.getElementById('dev-hair-messy');
+      const hairNeat = document.getElementById('dev-hair-neat');
+      const faceHungry = document.getElementById('dev-face-hungry');
+      const faceDead = document.getElementById('dev-face-dead');
+      const faceHappy = document.getElementById('dev-face-happy');
+      const bodyHungry = document.getElementById('dev-body-hungry');
+      const bodySaved = document.getElementById('dev-body-saved');
+
+      let timeLeft = 60;
+      let started = false;
+      let finished = false;
+      let intervalId = null;
+
+      function updateUI() {
+        timerEl.textContent = `${timeLeft}s`;
+
+        if (timeLeft <= 10 && timeLeft > 0) {
+          timerEl.classList.add('critical');
+          speechEl.classList.add('critical');
+          devSvg.classList.add('dev-shiver');
+          speechEl.textContent = '"CRITICAL: 0.00% CAFFEINE LEFT!"';
+        } else if (timeLeft <= 30 && timeLeft > 10) {
+          timerEl.classList.add('critical');
+          speechEl.classList.add('critical');
+          speechEl.textContent = '"*stomach growls in JavaScript*"';
+        } else if (timeLeft > 30) {
+          timerEl.classList.remove('critical');
+          speechEl.classList.remove('critical');
+          devSvg.classList.remove('dev-shiver');
+          speechEl.textContent = '"pls... just one interview..."';
+        }
+      }
+
+      function setGameOver() {
+        finished = true;
+        clearInterval(intervalId);
+        devSvg.classList.remove('dev-shiver');
+        faceHungry.style.display = 'none';
+        faceDead.style.display = 'block';
+        speechEl.textContent = '"SYSTEM CRASH: DEVELOPER STARVED."';
+        promptEl.textContent = 'Too late. He fainted.';
+        subEl.textContent = 'Good news: you can still revive him with an offer letter.';
+        hireBtn.textContent = '⚡ REVIVE & HIRE ↗';
+      }
+
+      function setSaved() {
+        finished = true;
+        clearInterval(intervalId);
+        devSvg.classList.remove('dev-shiver');
+        timerEl.classList.remove('critical');
+        timerEl.textContent = 'SAVED!';
+        speechEl.classList.remove('critical');
+        speechEl.classList.add('saved');
+        speechEl.textContent = '"THANK YOU! READY TO WORK 24/7!"';
+
+        hairMessy.style.display = 'none';
+        hairNeat.style.display = 'block';
+        faceHungry.style.display = 'none';
+        faceDead.style.display = 'none';
+        faceHappy.style.display = 'block';
+        bodyHungry.style.display = 'none';
+        bodySaved.style.display = 'block';
+
+        promptEl.textContent = 'Developer saved!';
+        subEl.textContent = 'Crisis averted. Reach out now to lock in your new corporate asset:';
+        hireBtn.style.display = 'none';
+        callLink.style.display = 'inline-flex';
+        mailLink.style.display = 'inline-flex';
+      }
+
+      function startTimer() {
+        if (started || finished) return;
+        started = true;
+        intervalId = setInterval(() => {
+          if (finished) return;
+          timeLeft -= 1;
+          updateUI();
+          if (timeLeft <= 0) {
+            setGameOver();
+          }
+        }, 1000);
+      }
+
+      hireBtn.addEventListener('click', () => {
+        setSaved();
+      });
+
+      const gameObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            startTimer();
+            gameObserver.unobserve(section);
+          }
+        });
+      }, { threshold: 0.7 });
+
+      gameObserver.observe(section);
+    })();
   </script>
 
 </body>
